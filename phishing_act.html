@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Awareness Training</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .slide {
+            background: white;
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+            display: none;
+        }
+
+        .slide.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide h2 {
+            color: #4a5568;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .slide h3 {
+            color: #2d3748;
+            font-size: 1.5em;
+            margin: 20px 0 10px 0;
+        }
+
+        .warning-box {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #c0392b;
+        }
+
+        .tip-box {
+            background: linear-gradient(45deg, #00b894, #00cec9);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #00a085;
+        }
+
+        .example-box {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .phishing-email {
+            background: #fff5f5;
+            border: 2px solid #fed7d7;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .legitimate-email {
+            background: #f0fff4;
+            border: 2px solid #c6f6d5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .red-flag {
+            color: #e53e3e;
+            font-weight: bold;
+            background: #fed7d7;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .green-check {
+            color: #38a169;
+            font-weight: bold;
+            background: #c6f6d5;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .navigation {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .nav-button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 0 10px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            text-align: center;
+            color: white;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .checklist li {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f7fafc;
+            border-left: 4px solid #4299e1;
+            border-radius: 4px;
+        }
+
+        .checklist li::before {
+            content: "✓ ";
+            color: #38a169;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .quiz-container {
+            background: #edf2f7;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .quiz-question {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .quiz-option {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .quiz-option.correct {
+            background: #c6f6d5;
+            border-color: #38a169;
+        }
+
+        .quiz-option.incorrect {
+            background: #fed7d7;
+            border-color: #e53e3e;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00b894, #00cec9);
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .url-example {
+            font-family: 'Courier New', monospace;
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            word-break: break-all;
+        }
+
+        .suspicious {
+            color: #e53e3e;
+            background: #fed7d7;
+        }
+
+        .legitimate {
+            color: #38a169;
+            background: #c6f6d5;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .slide {
+                padding: 20px;
+            }
+
+            .slide h2 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎣 Phishing Awareness Training</h1>
+            <p>Learn to Identify and Avoid Phishing Attacks</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <div class="slide-counter">
+                <span id="currentSlide">1</span> of <span id="totalSlides">12</span>
+            </div>
+        </div>
+
+        <!-- Slide 1: Introduction -->
+        <div class="slide active">
+            <h2>🎯 What is Phishing?</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Phishing is a cyber attack that uses disguised emails, messages, or websites to steal sensitive information like passwords, credit card numbers, or personal data.</p>
+
+            <div class="warning-box">
+                <h3>⚠️ The Threat is Real</h3>
+                <p>• 90% of data breaches start with phishing emails</p>
+                <p>• 1 in 25 emails are phishing attempts</p>
+                <p>• Phishing attacks increased by 220% during recent global events</p>
+                <p>• Average cost of a successful phishing attack: $4.91 million</p>
+            </div>
+
+            <h3>🎭 How Phishing Works</h3>
+            <p>Attackers impersonate trusted organizations (banks, social media, employers) to trick you into:</p>
+            <ul style="margin: 15px 0; padding-left: 30px;">
+                <li>Clicking malicious links</li>
+                <li>Downloading infected attachments</li>
+                <li>Entering credentials on fake websites</li>
+                <li>Providing sensitive information via email or phone</li>
+            </ul>
+        </div>
+
+        <!-- Slide 2: Types of Phishing -->
+        <div class="slide">
+            <h2>🎪 Types of Phishing Attacks</h2>
+
+            <h3>📧 Email Phishing (Most Common)</h3>
+            <p>Mass emails sent to thousands of recipients impersonating legitimate companies.</p>
+
+            <h3>🎯 Spear Phishing</h3>
+            <p>Targeted attacks using personal information to appear more credible.</p>
+
+            <h3>🐋 Whaling</h3>
+            <p>High-value targets like executives or decision-makers.</p>
+
+            <h3>💬 Smishing (SMS Phishing)</h3>
+            <p>Phishing via text messages with malicious links or requests.</p>
+
+            <h3>📞 Vishing (Voice Phishing)</h3>
+            <p>Phone calls impersonating legitimate organizations.</p>
+
+            <h3>🌐 Pharming</h3>
+            <p>Redirecting users to fake websites even when typing correct URLs.</p>
+
+            <div class="tip-box">
+                <h3>💡 Key Insight</h3>
+                <p>All phishing types exploit human psychology - urgency, authority, fear, and curiosity - rather than technical vulnerabilities.</p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Recognizing Phishing Emails -->
+        <div class="slide">
+            <h2>🔍 Red Flags in Phishing Emails</h2>
+
+            <h3>📮 Sender Red Flags</h3>
+            <div class="example-box">
+                <p><span class="red-flag">SUSPICIOUS:</span> amazo-security@amaz0n-notify.com</p>
+                <p><span class="green-check">LEGITIMATE:</span> no-reply@amazon.com</p>
+            </div>
+
+            <h3>📝 Content Red Flags</h3>
+            <ul class="checklist">
+                <li><strong>Urgent action required</strong> - "Act now or lose access!"</li>
+                <li><strong>Generic greetings</strong> - "Dear Customer" instead of your name</li>
+                <li><strong>Spelling/grammar errors</strong> - Professional companies proofread</li>
+                <li><strong>Requests for sensitive info</strong> - Legitimate companies don't ask via email</li>
+                <li><strong>Suspicious attachments</strong> - Unexpected .exe, .zip, or .scr files</li>
+                <li><strong>Mismatched URLs</strong> - Hover to see where links really go</li>
+            </ul>
+
+            <h3>🎭 Social Engineering Tactics</h3>
+            <div class="warning-box">
+                <p><strong>Fear:</strong> "Your account will be closed!"</p>
+                <p><strong>Urgency:</strong> "Limited time offer expires today!"</p>
+                <p><strong>Authority:</strong> "IRS requires immediate action"</p>
+                <p><strong>Curiosity:</strong> "You won't believe what happened..."</p>
+            </div>
+        </div>
+
+        <!-- Slide 4: Email Examples -->
+        <div class="slide">
+            <h2>📧 Phishing Email Examples</h2>
+
+            <h3>🚨 Phishing Email Example</h3>
+            <div class="phishing-email">
+                <p><strong>From:</strong> <span class="red-flag">security-team@paypaI-secure.com</span></p>
+                <p><strong>Subject:</strong> URGENT: Verify Your Account Now!</p>
+                <br>
+                <p>Dear Customer,</p>
+                <p>We have detected <span class="red-flag">unusual activity</span> on your account. Your account will be <span class="red-flag">suspended in 24 hours</span> unless you verify your information immediately.</p>
+                <p><span class="red-flag">Click here to verify now</span> ➜ http://paypal-verify.suspicious-domain.com</p>
+                <p>Thank you,<br>PayPal Security Team</p>
+            </div>
+
+            <h3>✅ Legitimate Email Example</h3>
+            <div class="legitimate-email">
+                <p><strong>From:</strong> <span class="green-check">service@paypal.com</span></p>
+                <p><strong>Subject:</strong> Your PayPal receipt #12345</p>
+                <br>
+                <p>Hello John Smith,</p>
+                <p>Thank you for your recent purchase. Please find your receipt attached.</p>
+                <p>To view your transaction history, <span class="green-check">log in to your account</span> at www.paypal.com</p>
+                <p>Questions? Contact us through your account dashboard.</p>
+                <p>Best regards,<br>PayPal Customer Service</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: URL Analysis -->
+        <div class="slide">
+            <h2>🔗 Analyzing Suspicious URLs</h2>
+
+            <h3>🛡️ URL Security Checks</h3>
+
+            <h4>1. Domain Analysis</h4>
+            <div class="url-example suspicious">❌ microsooft-login.secure-site.net</div>
+            <div class="url-example legitimate">✅ login.microsoftonline.com</div>
+
+            <h4>2. Subdomain Tricks</h4>
+            <div class="url-example suspicious">❌ amazon.fake-store.com</div>
+            <div class="url-example legitimate">✅ www.amazon.com</div>
+
+            <h4>3. URL Shorteners</h4>
+            <div class="url-example suspicious">❌ bit.ly/abc123 (hides real destination)</div>
+            <div class="url-example legitimate">✅ Full URLs from known domains</div>
+
+            <div class="tip-box">
+                <h3>🔍 How to Check URLs Safely</h3>
+                <ul>
+                    <li><strong>Hover don't click</strong> - See destination without visiting</li>
+                    <li><strong>Check for HTTPS</strong> - Look for the lock icon</li>
+                    <li><strong>Verify domain spelling</strong> - Watch for subtle misspellings</li>
+                    <li><strong>Use URL checkers</strong> - Services like VirusTotal can analyze links</li>
+                    <li><strong>Type URLs manually</strong> - Don't click, type the official website</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 6: Fake Websites -->
+        <div class="slide">
+            <h2>🌐 Identifying Fake Websites</h2>
+
+            <h3>🚩 Website Warning Signs</h3>
+            <ul class="checklist">
+                <li><strong>No HTTPS/SSL certificate</strong> - Missing lock icon in address bar</li>
+                <li><strong>Poor design quality</strong> - Unprofessional layout, broken images</li>
+                <li><strong>Suspicious URLs</strong> - Misspelled domains, extra characters</li>
+                <li><strong>No contact information</strong> - Missing phone, address, or support details</li>
+                <li><strong>Too-good-to-be-true offers</strong> - Unrealistic discounts or prizes</li>
+                <li><strong>Pressure tactics</strong> - Countdown timers, urgent warnings</li>
+            </ul>
+
+            <h3>🔒 Security Indicators to Look For</h3>
+            <div class="example-box">
+                <p><span class="green-check">✓</span> HTTPS with valid SSL certificate</p>
+                <p><span class="green-check">✓</span> Professional design matching known brand</p>
+                <p><span class="green-check">✓</span> Complete contact information and policies</p>
+                <p><span class="green-check">✓</span> Consistent branding and messaging</p>
+                <p><span class="green-check">✓</span> Secure payment methods</p>
+            </div>
+
+            <div class="warning-box">
+                <h3>⚠️ Never Enter Sensitive Information If:</h3>
+                <p>• The website URL doesn't match the organization</p>
+                <p>• You arrived via an email link (type the URL manually instead)</p>
+                <p>• The site asks for unnecessary personal information</p>
+                <p>• The website lacks security certificates</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: Mobile Phishing -->
+        <div class="slide">
+            <h2>📱 Mobile Phishing Threats</h2>
+
+            <h3>📲 SMS/Text Message Phishing</h3>
+            <div class="phishing-email">
+                <p><strong>Example SMS:</strong></p>
+                <p>"URGENT: Your bank account has been compromised. Click here immediately: bit.ly/bank-security"</p>
+                <p><strong>From:</strong> Unknown number or spoofed bank name</p>
+            </div>
+
+            <h3>📱 App-Based Phishing</h3>
+            <ul class="checklist">
+                <li><strong>Fake apps</strong> - Lookalike apps in app stores</li>
+                <li><strong>Push notifications</strong> - Urgent alerts to click malicious links</li>
+                <li><strong>QR codes</strong> - Scanning codes that lead to malicious sites</li>
+                <li><strong>Social media</strong> - Fake profiles and sponsored posts</li>
+            </ul>
+
+            <h3>🛡️ Mobile Protection Tips</h3>
+            <div class="tip-box">
+                <ul>
+                    <li><strong>Verify sender identity</strong> - Call the organization directly</li>
+                    <li><strong>Use official apps</strong> - Download only from official app stores</li>
+                    <li><strong>Check app permissions</strong> - Be suspicious of excessive permission requests</li>
+                    <li><strong>Keep software updated</strong> - Install security patches promptly</li>
+                    <li><strong>Use mobile security apps</strong> - Anti-malware for mobile devices</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 8: Social Engineering -->
+        <div class="slide">
+            <h2>🧠 Understanding Social Engineering</h2>
+
+            <h3>🎭 Psychological Manipulation Techniques</h3>
+
+            <h4>1. Authority</h4>
+            <p>Impersonating people in positions of power (CEO, IT, government officials)</p>
+            <div class="example-box">
+                "This is the IT department. We need your password to update your account immediately."
+            </div>
+
+            <h4>2. Urgency/Scarcity</h4>
+            <p>Creating false time pressure or limited availability</p>
+            <div class="example-box">
+                "Limited time offer! Only 3 spots left - claim yours now!"
+            </div>
+
+            <h4>3. Trust/Familiarity</h4>
+            <p>Using information from social media to appear legitimate</p>
+            <div class="example-box">
+                "Hi Sarah, I saw your post about your vacation to Hawaii. By the way, we need to update your employee records..."
+            </div>
+
+            <h4>4. Fear</h4>
+            <p>Threatening negative consequences for inaction</p>
+            <div class="example-box">
+                "Your computer is infected! Download this tool now or lose all your data!"
+            </div>
+
+            <div class="tip-box">
+                <h3>🧘 Defense Against Social Engineering</h3>
+                <p><strong>Pause and Think</strong> - Take time to analyze requests</p>
+                <p><strong>Verify Independently</strong> - Contact organizations through official channels</p>
+                <p><strong>Trust Your Instincts</strong> - If something feels wrong, it probably is</p>
+                <p><strong>Limit Information Sharing</strong> - Be careful what you post on social media</p>
+            </div>
+        </div>
+
+        <!-- Slide 9: What to Do If You Fall Victim -->
+        <div class="slide">
+            <h2>🚨 If You've Been Phished</h2>
+
+            <h3>⚡ Immediate Actions (First 30 minutes)</h3>
+            <ol style="margin: 20px 0; padding-left: 30px; font-size: 1.1em;">
+                <li><strong>Don't panic</strong> - Quick action can minimize damage</li>
+                <li><strong>Disconnect from internet</strong> - Stop potential data theft</li>
+                <li><strong>Change passwords</strong> - Start with most critical accounts</li>
+                <li><strong>Check account activity</strong> - Look for unauthorized access</li>
+                <li><strong>Run security scans</strong> - Use antivirus and anti-malware tools</li>
+            </ol>
+
+            <h3>🛡️ Next Steps (First 24 hours)</h3>
+            <ul class="checklist">
+                <li><strong>Contact your bank/financial institutions</strong> - Report potential fraud</li>
+                <li><strong>Enable two-factor authentication</strong> - Add extra security layers</li>
+                <li><strong>Monitor credit reports</strong> - Watch for identity theft signs</li>
+                <li><strong>Report the incident</strong> - Contact IT security and authorities</li>
+                <li><strong>Update security software</strong> - Ensure maximum protection</li>
+                <li><strong>Educate others</strong> - Warn colleagues and friends</li>
+            </ul>
+
+            <div class="warning-box">
+                <h3>📞 Who to Contact</h3>
+                <p><strong>Financial:</strong> Banks, credit card companies, credit bureaus</p>
+                <p><strong>Legal:</strong> Local police, FBI Internet Crime Complaint Center</p>
+                <p><strong>Work:</strong> IT security team, supervisor, HR department</p>
+                <p><strong>Personal:</strong> Identity theft protection services</p>
+            </div>
+        </div>
+
+        <!-- Slide 10: Prevention Best Practices -->
+        <div class="slide">
+            <h2>🛡️ Prevention Best Practices</h2>
+
+            <h3>📧 Email Security</h3>
+            <ul class="checklist">
+                <li><strong>Verify sender identity</strong> - Check email addresses carefully</li>
+                <li><strong>Don't click suspicious links</strong> - Type URLs manually</li>
+                <li><strong>Scan attachments</strong> - Use antivirus before opening</li>
+                <li><strong>Use email filters</strong> - Enable spam and phishing protection</li>
+                <li><strong>Report phishing</strong> - Forward suspicious emails to IT</li>
+            </ul>
+
+            <h3>🔐 Account Security</h3>
+            <ul class="checklist">
+                <li><strong>Use unique passwords</strong> - Different password for each account</li>
+                <li><strong>Enable 2FA</strong> - Two-factor authentication adds protection</li>
+                <li><strong>Regular security checkups</strong> - Review account activity monthly</li>
+                <li><strong>Keep software updated</strong> - Install security patches promptly</li>
+                <li><strong>Use reputable security tools</strong> - Antivirus and password managers</li>
+            </ul>
+
+            <div class="tip-box">
+                <h3>🎯 The Golden Rules</h3>
+                <p><strong>1. When in doubt, don't click</strong></p>
+                <p><strong>2. Verify through independent channels</strong></p>
+                <p><strong>3. Trust your instincts - if it feels wrong, it probably is</strong></p>
+                <p><strong>4. Keep security software updated and running</strong></p>
+                <p><strong>5. Educate yourself and others regularly</strong></p>
+            </div>
+        </div>
+
+        <!-- Slide 11: Quiz -->
+        <div class="slide">
+            <h2>🧠 Knowledge Check Quiz</h2>
+
+            <div class="quiz-container" id="quiz1">
+                <div class="quiz-question">1. Which of these is the biggest red flag in an email?</div>
+                <div class="quiz-option" onclick="selectAnswer(this, false)">Professional email signature</div>
+                <div class="quiz-option" onclick="selectAnswer(this, true)">Urgent action required within hours</div>
+                <div class="quiz-option" onclick="selectAnswer(this, false)">Company logo in header</div>
+                <div class="quiz-option" onclick="selectAnswer(this, false)">Personalized greeting</div>
+            </div>
+
+            <div class="quiz-container" id="quiz2" style="display:none;">
+                <div class="quiz-question">2. What should you do if you receive a suspicious link?</div>
+                <div class="quiz-option" onclick="selectAnswer(this, false)">Click it to see what happens</div>
+                <div class="quiz-option" onclick="selectAnswer(this, true)">Hover to check the destination, then verify independently</div>
+                <div class="quiz-option" onclick="selectAnswer(this, false)">Forward it to friends to get their opinion</div>
+                <div class="quiz-option" onclick="selectAnswer(this, false)">Ignore it completely</div>
+            </div>
+
+            <div class="quiz-container" id="quiz3" style="display:none;">
+                <div class="quiz-question">3. Which URL is most likely legitimate?</div>
+                <div class="quiz-option" onclick="selectAnswer(this, false)">amazom-security.com</div>
+                <div class="quiz-option" onclick="selectAnswer(this, true)">www.amazon.com</div>
+                <div class="quiz-option" onclick="selectAnswer(this, false)">amazon.secure-login.net</div>
+                <div class="quiz-option" onclick="selectAnswer(this, false)">bit.ly/amazon-deal</div>
+            </div>
+
+            <div id="quiz-result" style="display:none;">
+                <div class="tip-box">
+                    <h3>🎉 Quiz Complete!</h3>
+                    <p>Score: <span id="score">0</span>/3</p>
+                    <p id="feedback"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Summary -->
+        <div class="slide">
+            <h2>📋 Key Takeaways</h2>
+
+            <div class="tip-box">
+                <h3>🎯 Remember These Core Principles</h3>
+                <ul style="font-size: 1.1em; line-height: 1.8;">
+                    <li><strong>Stay Alert:</strong> Phishing attacks are constantly evolving</li>
+                    <li><strong>Verify First:</strong> Always confirm requests through official channels</li>
+                    <li><strong>Think Before You Click:</strong> Pause and analyze before taking action</li>
+                    <li><strong>Keep Learning:</strong> Stay updated on new phishing techniques</li>
+                    <li><strong>Share Knowledge:</strong> Help protect your colleagues and friends</li>
+                </ul>
+            </div>
+
+            <h3>🛡️ Your Security Toolkit</h3>
+            <div class="example-box">
+                <p>✓ Updated antivirus and anti-malware software</p>
+                <p>✓ Two-factor authentication on all important accounts</p>
+                <p>✓ Password manager with unique, strong passwords</p>
+                <p>✓ Regular security awareness training</p>
+                <p>✓ Backup and recovery plan for important data</p>
+            </div>
+
+            <div class="warning-box">
+                <h3>🚨 Final Reminder</h3>
+                <p style="font-size: 1.2em; text-align: center;">
+                    <strong>Cybersecurity is everyone's responsibility!</strong><br>
+                    Your vigilance protects not just you, but your entire organization.
+                </p>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="font-size: 1.1em; color: #4a5568;">
+                    Thank you for completing the Phishing Awareness Training!<br>
+                    Stay safe, stay alert, and remember to verify before you trust.
+                </p>
+            </div>
+        </div>
+
+        <div class="navigation">
